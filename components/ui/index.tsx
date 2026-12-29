@@ -5,8 +5,8 @@ import { initials, STATUS_LABEL } from "@/lib/api";
 
 type BtnVariant = "primary" | "dark" | "outline" | "ghost" | "danger";
 const btn: Record<BtnVariant, string> = {
-  primary: "bg-violet text-white shadow-lg shadow-violet/25 hover:bg-violet-deep",
-  dark: "bg-ink text-white hover:bg-ink/85",
+  primary: "bg-wine text-white hover:bg-wine-deep",
+  dark: "bg-wine-deep text-white hover:bg-wine",
   outline: "border border-line bg-white hover:bg-soft",
   ghost: "hover:bg-soft",
   danger: "bg-red-600 text-white hover:bg-red-700",
@@ -19,7 +19,7 @@ export function Button({
     <button
       {...props}
       disabled={props.disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm transition disabled:cursor-not-allowed disabled:opacity-50 ${btn[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2 font-display text-[1.0625rem] transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${btn[variant]} ${className}`}
     >
       {loading && <Spinner small />}
       {children}
@@ -38,7 +38,7 @@ export function Spinner({ small }: { small?: boolean }) {
 }
 
 export function PageLoader() {
-  return <div className="grid min-h-[40vh] place-items-center text-violet"><Spinner /></div>;
+  return <div className="grid min-h-[40vh] place-items-center text-wine"><Spinner /></div>;
 }
 
 export function Field({ label, hint, error, children, htmlFor }: { label: string; hint?: string; error?: string | null; children: React.ReactNode; htmlFor?: string }) {
@@ -52,7 +52,7 @@ export function Field({ label, hint, error, children, htmlFor }: { label: string
   );
 }
 
-const control = "w-full rounded-xl border border-line bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted/70 focus:border-violet focus:ring-4 focus:ring-violet/10 disabled:bg-soft";
+const control = "w-full rounded-lg border border-[#a89c90] bg-white px-4 py-3 text-sm outline-none transition placeholder:text-muted focus:border-gold focus:ring-3 focus:ring-gold/40 disabled:bg-soft";
 
 export const Input = forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(function Input({ className = "", ...p }, ref) {
   return <input ref={ref} {...p} className={`${control} ${className}`} />;
@@ -63,21 +63,21 @@ export function Textarea({ className = "", ...p }: React.TextareaHTMLAttributes<
 }
 
 export function Select({ className = "", children, ...p }: React.SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select {...p} className={`${control} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22><path d=%22M2 4l4 4 4-4%22 stroke=%22%235c5d66%22 fill=%22none%22 stroke-width=%221.5%22/></svg>')] bg-[length:12px] bg-[right_1rem_center] bg-no-repeat pr-10 ${className}`}>{children}</select>;
+  return <select {...p} className={`${control} select-arrow appearance-none pr-10 ${className}`}>{children}</select>;
 }
 
 export function Alert({ tone = "error", children }: { tone?: "error" | "success" | "info" | "warning"; children: React.ReactNode }) {
   const t = {
     error: "bg-red-50 text-red-700 border-red-100",
     success: "bg-emerald-50 text-emerald-700 border-emerald-100",
-    info: "bg-violet/5 text-violet-deep border-violet/10",
-    warning: "bg-sun/25 text-ink border-sun/40",
+    info: "bg-wine/5 text-wine-deep border-wine/10",
+    warning: "bg-gold/25 text-ink border-gold/40",
   }[tone];
   return <div role={tone === "error" ? "alert" : "status"} className={`rounded-xl border px-4 py-3 text-sm ${t}`}>{children}</div>;
 }
 
 export function Card({ className = "", children }: { className?: string; children: React.ReactNode }) {
-  return <div className={`rounded-[1.5rem] bg-white p-5 sm:p-6 ${className}`}>{children}</div>;
+  return <div className={`rounded-xl bg-white p-5 sm:p-6 ${className}`}>{children}</div>;
 }
 
 const badgeTone: Record<string, string> = {
@@ -85,13 +85,13 @@ const badgeTone: Record<string, string> = {
   Approved: "bg-emerald-100 text-emerald-800",
   Listed: "bg-emerald-100 text-emerald-800",
   Available: "bg-emerald-100 text-emerald-800",
-  Fulfilled: "bg-violet/10 text-violet-deep",
-  Given: "bg-violet/10 text-violet-deep",
-  Reserved: "bg-sun/40 text-ink",
-  Pending: "bg-sun/40 text-ink",
-  PendingApproval: "bg-sun/40 text-ink",
-  PendingBranchApproval: "bg-sun/40 text-ink",
-  PendingDistrictApproval: "bg-periwinkle/25 text-violet-deep",
+  Fulfilled: "bg-wine/10 text-wine-deep",
+  Given: "bg-wine/10 text-wine-deep",
+  Reserved: "bg-gold/40 text-ink",
+  Pending: "bg-gold/40 text-ink",
+  PendingApproval: "bg-gold/40 text-ink",
+  PendingBranchApproval: "bg-gold/40 text-ink",
+  PendingDistrictApproval: "bg-steel/15 text-indigo",
   Rejected: "bg-red-100 text-red-700",
   Suspended: "bg-red-100 text-red-700",
   Revoked: "bg-soft text-muted",
@@ -106,7 +106,7 @@ export function Badge({ children, className = "" }: { children: React.ReactNode;
   return <span className={`inline-flex rounded-full bg-soft px-2.5 py-1 text-xs ${className}`}>{children}</span>;
 }
 
-const avatarTones = ["bg-violet", "bg-rose", "bg-ember", "bg-periwinkle", "bg-violet-deep"];
+const avatarTones = ["bg-plum", "bg-teal", "bg-steel", "bg-bronze", "bg-indigo"];
 export function Avatar({ name, url, size = 44 }: { name: string; url?: string | null; size?: number }) {
   const tone = avatarTones[(name.charCodeAt(0) + name.length) % avatarTones.length];
   return url ? (
@@ -121,8 +121,8 @@ export function Avatar({ name, url, size = 44 }: { name: string; url?: string | 
 
 export function Empty({ title, children, action }: { title: string; children?: React.ReactNode; action?: React.ReactNode }) {
   return (
-    <div className="rounded-[1.5rem] border border-dashed border-ink/15 bg-white/60 px-6 py-14 text-center">
-      <p className="text-lg">{title}</p>
+    <div className="rounded-xl border border-dashed border-ink/15 bg-white/60 px-6 py-14 text-center">
+      <p className="font-display text-xl">{title}</p>
       {children && <p className="mx-auto mt-2 max-w-md text-sm text-muted">{children}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
@@ -141,7 +141,7 @@ export function Modal({ open, onClose, title, children, wide }: { open: boolean;
     <dialog
       ref={ref}
       onCancel={(e) => { if (!onClose) e.preventDefault(); else onClose(); }}
-      className={`m-auto w-[calc(100%-1.5rem)] rounded-[1.75rem] bg-white p-0 shadow-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-sm ${wide ? "max-w-2xl" : "max-w-lg"}`}
+      className={`m-auto w-[calc(100%-1.5rem)] rounded-[1.25rem] bg-white p-0 shadow-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-sm ${wide ? "max-w-2xl" : "max-w-lg"}`}
       aria-labelledby="modal-title"
     >
       {open && (
@@ -175,8 +175,9 @@ export function PageHeader({ title, lead, action }: { title: string; lead?: Reac
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h1 className="display text-3xl sm:text-4xl">{title}</h1>
-        {lead && <p className="mt-1 text-sm text-muted">{lead}</p>}
+        <h1 className="text-3xl sm:text-4xl">{title}</h1>
+        <span aria-hidden className="mt-4 block h-[3px] w-20 bg-gold" />
+        {lead && <p className="mt-4 max-w-2xl text-muted">{lead}</p>}
       </div>
       {action}
     </div>
@@ -185,18 +186,18 @@ export function PageHeader({ title, lead, action }: { title: string; lead?: Reac
 
 export function Tabs<T extends string>({ value, onChange, tabs }: { value: T; onChange: (v: T) => void; tabs: { value: T; label: string; count?: number }[] }) {
   return (
-    <div role="tablist" className="mb-5 inline-flex flex-wrap gap-1 rounded-2xl bg-white p-1">
+    <div role="tablist" className="mb-6 flex flex-wrap gap-x-7 border-b border-line">
       {tabs.map((t) => (
         <button
           key={t.value}
           role="tab"
           aria-selected={value === t.value}
           onClick={() => onChange(t.value)}
-          className={`rounded-xl px-4 py-2 text-sm transition ${value === t.value ? "bg-ink text-white" : "hover:bg-soft"}`}
+          className={`-mb-px border-b-[3px] py-2 font-display text-lg transition-colors ${value === t.value ? "border-gold" : "border-transparent text-muted hover:border-gold/50 hover:text-ink"}`}
         >
           {t.label}
           {t.count !== undefined && t.count > 0 && (
-            <span className={`ml-2 rounded-full px-1.5 text-xs ${value === t.value ? "bg-white/20" : "bg-soft"}`}>{t.count}</span>
+            <span className="ml-2 rounded-full bg-gold/30 px-2 py-0.5 font-sans text-xs text-ink">{t.count}</span>
           )}
         </button>
       ))}

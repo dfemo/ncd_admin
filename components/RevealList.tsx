@@ -32,7 +32,7 @@ export function RevealList({ items, mode, meId, onChange }: { items: RevealReque
       {error && !deciding && <div className="mb-4"><Alert>{error}</Alert></div>}
       <ul className="space-y-3">
         {items.map((r) => (
-          <li key={r.id} className="rounded-[1.5rem] bg-white p-5">
+          <li key={r.id} className="rounded-xl bg-white p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="text-sm">
                 {mode === "incoming" ? (

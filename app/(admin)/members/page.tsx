@@ -39,7 +39,7 @@ function Members() {
   return (
     <div>
       <PageHeader title="Members" lead="Everyone in your area. Click a member to manage roles, status or sign-in." />
-      <div className="mb-5 grid gap-3 rounded-[1.5rem] bg-white p-3 md:grid-cols-[1fr_220px_220px]">
+      <div className="mb-5 grid gap-3 rounded-xl bg-white p-3 md:grid-cols-[1fr_220px_220px]">
         <Input type="search" placeholder="Name, phone or email" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
         <BranchSelect placeholder="All branches" value={branchId} onChange={(e) => { setBranchId(e.target.value); setPage(1); }} aria-label="Branch" />
         <Select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} aria-label="Status">
@@ -116,7 +116,7 @@ function MemberDrawer({ member, onClose, onChanged }: { member: AdminMember; onC
     <Modal open onClose={onClose} title={m.fullName} wide>
       <div className="space-y-6">
         {error && <Alert>{error}</Alert>}
-        <dl className="grid gap-3 rounded-2xl bg-soft p-4 text-sm sm:grid-cols-2">
+        <dl className="grid gap-3 rounded-lg bg-soft p-4 text-sm sm:grid-cols-2">
           <div><dt className="text-xs text-muted">Branch</dt><dd>{m.branchName}</dd></div>
           <div><dt className="text-xs text-muted">Status</dt><dd><StatusBadge status={m.status} /></dd></div>
           <div><dt className="text-xs text-muted">Phone</dt><dd>{m.phoneNumber}</dd></div>
@@ -130,8 +130,8 @@ function MemberDrawer({ member, onClose, onChanged }: { member: AdminMember; onC
             <h3 className="mb-3 font-medium">Roles</h3>
             <div className="flex flex-wrap gap-2">
               {ASSIGNABLE.filter((r) => r !== "SuperAdmin" || isSuper).map((r) => (
-                <label key={r} className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm ${roles.includes(r) ? "border-violet bg-violet/5" : "border-line"}`}>
-                  <input type="checkbox" checked={roles.includes(r)} onChange={() => toggle(r)} className="accent-violet" />
+                <label key={r} className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm ${roles.includes(r) ? "border-wine bg-wine/5" : "border-line"}`}>
+                  <input type="checkbox" checked={roles.includes(r)} onChange={() => toggle(r)} className="accent-wine" />
                   {ROLE_LABEL[r]}
                 </label>
               ))}
@@ -147,7 +147,7 @@ function MemberDrawer({ member, onClose, onChanged }: { member: AdminMember; onC
             {m.hasPassword ? "This member has set a password." : "This member hasn't activated their account yet."} Issue a one-time code (valid 7 days) to let them set a new password at the members portal&apos;s Activate page.
           </p>
           {code ? (
-            <div className="mt-3 rounded-2xl bg-sun/30 p-4">
+            <div className="mt-3 rounded-lg bg-gold/30 p-4">
               <p className="text-xs text-muted">Activation code. Share it privately; it won&apos;t be shown again.</p>
               <p className="mt-1 font-mono text-2xl tracking-[0.3em]">{code.code}</p>
               <p className="mt-1 text-xs text-muted">Expires {formatDate(code.expiresAt)}</p>

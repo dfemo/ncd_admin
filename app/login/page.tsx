@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { AuthShell } from "@/components/AuthShell";
 import { Alert, Button, Field, Input, PageLoader } from "@/components/ui";
 import { api, errorMessage, tokenStore } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
@@ -61,19 +61,17 @@ export default function AdminLoginPage() {
   if (handoffToken && !handoffDone) return <PageLoader />;
 
   return (
-    <main className="grid min-h-screen place-items-center p-4">
-      <div className="w-full max-w-md rounded-[2rem] bg-white p-8 sm:p-10">
-        <p className="flex items-center gap-2.5 text-lg font-semibold"><Image src="/crest.png" alt="" width={121} height={129} priority className="h-11 w-auto" />New Covenant District Youth <span className="ml-1 rounded-lg bg-ink px-2 py-0.5 align-middle text-xs font-normal text-white">admin</span></p>
-        <h1 className="display mt-8 text-4xl">Operations dashboard</h1>
-        <p className="mt-2 text-sm text-muted">Use your normal member login. Leadership roles unlock this dashboard.</p>
-        <form onSubmit={submit} className="mt-8 space-y-5">
-          {error && <Alert>{error}</Alert>}
-          <Field label="Mobile number" htmlFor="phone"><Input id="phone" type="tel" required autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} /></Field>
-          <Field label="Password" htmlFor="pw"><Input id="pw" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
-          <Button type="submit" variant="dark" loading={busy} className="w-full py-3.5">Log in</Button>
-        </form>
-        <p className="mt-6 text-center text-sm text-muted"><a href={PORTAL_URL} className="underline underline-offset-4">Go to the members portal</a></p>
-      </div>
-    </main>
+    <AuthShell
+      title="Admin log in"
+      lead="Use your normal member login. Leadership roles unlock this dashboard."
+      footer={<a href={PORTAL_URL} className="text-ink underline underline-offset-4">Go to the members portal</a>}
+    >
+      <form onSubmit={submit} className="space-y-5">
+        {error && <Alert>{error}</Alert>}
+        <Field label="Mobile number" htmlFor="phone"><Input id="phone" type="tel" required autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} /></Field>
+        <Field label="Password" htmlFor="pw"><Input id="pw" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></Field>
+        <Button type="submit" loading={busy} className="w-full py-3.5">Log in</Button>
+      </form>
+    </AuthShell>
   );
 }

@@ -2,8 +2,9 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Sidebar } from "@/components/Sidebar";
+import { AdminNav } from "@/components/AdminNav";
 import { Button, Card, PageLoader } from "@/components/ui";
+import { Wash } from "@/components/Wash";
 import { useAuth } from "@/lib/auth";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -19,7 +20,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return (
       <main className="grid min-h-screen place-items-center p-4">
         <Card className="max-w-md text-center">
-          <h1 className="display text-3xl">No admin access</h1>
+          <h1 className="text-3xl">No admin access</h1>
           <p className="mt-3 text-sm text-muted">Your account doesn&apos;t hold a leadership role. Ask a super admin if you think this is wrong.</p>
           <Button variant="outline" className="mt-6" onClick={signOut}>Log out</Button>
         </Card>
@@ -28,9 +29,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="mx-auto flex max-w-[1440px] flex-col gap-3 p-3 lg:flex-row lg:gap-6">
-      <Sidebar />
-      <main className="min-w-0 flex-1 py-2 lg:py-4">{children}</main>
+    <div className="pb-14">
+      <AdminNav />
+      <Wash className="-mt-32 h-56 sm:h-60" />
+      <main className="mx-auto mt-6 max-w-[1240px] px-4 sm:px-8">{children}</main>
     </div>
   );
 }

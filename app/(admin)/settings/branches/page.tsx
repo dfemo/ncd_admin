@@ -84,7 +84,7 @@ export default function BranchesSettingsPage() {
             </Field>
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Display order" htmlFor="border"><Input id="border" type="number" value={form.sortOrder} onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })} /></Field>
-              <label className="flex items-center gap-2 self-end pb-3 text-sm"><input type="checkbox" className="accent-violet" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} /> Active (shown at sign-up)</label>
+              <label className="flex items-center gap-2 self-end pb-3 text-sm"><input type="checkbox" className="accent-wine" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} /> Active (shown at sign-up)</label>
             </div>
             <div className="flex justify-end gap-2"><Button type="button" variant="ghost" onClick={() => setForm(null)}>Cancel</Button><Button type="submit" loading={busy}>Save</Button></div>
           </form>

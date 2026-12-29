@@ -81,9 +81,9 @@ export default function ImportPage() {
             <Button variant="dark" onClick={exportCodes}>Download results with codes (.csv)</Button>
           </div>
           <div className="mt-4 grid grid-cols-3 gap-3 text-center">
-            <div className="rounded-2xl bg-emerald-50 p-4"><p className="text-3xl tabular-nums">{result.created}</p><p className="text-xs text-muted">created</p></div>
-            <div className="rounded-2xl bg-sun/25 p-4"><p className="text-3xl tabular-nums">{result.skipped}</p><p className="text-xs text-muted">skipped (already exist)</p></div>
-            <div className="rounded-2xl bg-red-50 p-4"><p className="text-3xl tabular-nums">{result.failed}</p><p className="text-xs text-muted">failed</p></div>
+            <div className="rounded-lg bg-emerald-50 p-4"><p className="text-3xl tabular-nums">{result.created}</p><p className="text-xs text-muted">created</p></div>
+            <div className="rounded-lg bg-gold/25 p-4"><p className="text-3xl tabular-nums">{result.skipped}</p><p className="text-xs text-muted">skipped (already exist)</p></div>
+            <div className="rounded-lg bg-red-50 p-4"><p className="text-3xl tabular-nums">{result.failed}</p><p className="text-xs text-muted">failed</p></div>
           </div>
           <Alert tone="warning">Activation codes are shown only now. Download the results and send each member their code privately (valid 30 days). They activate at the members portal&apos;s Activate page.</Alert>
           <div className="mt-4 overflow-x-auto">
